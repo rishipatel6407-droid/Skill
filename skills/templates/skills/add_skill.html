@@ -20,8 +20,8 @@
     <h2>SkillSwap</h2>
     <div>
       <a href="{% url 'skills_home' %}">Home</a>
-      <a href="#explore">Explore Skills</a>
-      <a href="#about">About</a>
+      <a href="{% url 'skills_home' %}#explore">Explore Skills</a>
+      <a href="{% url 'skills_home' %}#about">About</a>
 
       {% if user.is_authenticated %}
       <a href="{% url 'add_skill' %}">Add Skill</a>

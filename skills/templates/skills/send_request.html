@@ -1,28 +1,35 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Send Learning Request</title>
-    <link rel="stylesheet" href="{% static 'skills/style.css' %}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Learning Request</title>
+  <link rel="stylesheet" href="{% static 'skills/style.css' %}">
 </head>
 <body>
-{% if messages %}<div class="messages">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
-    <section class="form-section">
-        <h1>Request to Learn</h1>
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+    <p class="message {{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
 
-        <h3>{{ skill.skill_name }}</h3>
-        <p>{{ skill.description }}</p>
+  <section class="form-section">
+    <h1>Request to Learn</h1>
 
-        <form method="POST">
-            {% csrf_token %}
+    <h3>{{ skill.skill_name }}</h3>
+    <p>{{ skill.description }}</p>
 
-            <label>Message</label>
-            <textarea name="message"
-                placeholder="Why do you want to learn this skill?"
-                required></textarea>
+    <form method="POST">
+      {% csrf_token %}
 
-            <button type="submit">Send Request</button>
-        </form>
-    </section>
+      <label for="id_message">Message</label>
+      <textarea id="id_message" name="message" placeholder="Why do you want to learn this skill?" required></textarea>
+
+      <button type="submit">Send Request</button>
+    </form>
+  </section>
 </body>
 </html>

@@ -1,75 +1,74 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Dashboard - SkillSwap</title>
-    <link rel="stylesheet" href="{% static 'skills/style.css' %}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard - SkillSwap</title>
+  <link rel="stylesheet" href="{% static 'skills/style.css' %}">
 </head>
 <body>
+  <nav>
+    <h2>SkillSwap</h2>
+    <div>
+      <a href="{% url 'skills_home' %}">Home</a>
+      <a href="{% url 'skills_home' %}#explore">Explore Skills</a>
+      <a href="{% url 'skills_home' %}#about">About</a>
 
-<nav>
-        <h2>SkillSwap</h2>
+      {% if user.is_authenticated %}
+      <a href="{% url 'add_skill' %}">Add Skill</a>
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'my_requests' %}">My Requests</a>
+      <span>Welcome, {{ user.username }}</span>
+      <form method="POST" action="{% url 'logout' %}" class="inline-form">
+        {% csrf_token %}
+        <button class="nav-button" type="submit">Logout</button>
+      </form>
+      {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'register' %}">Sign Up</a>
+      {% endif %}
+    </div>
+  </nav>
 
-        <div>
-            <a href="{% url 'skills_home' %}">Home</a>
-            <a href="#explore">Explore Skills</a>
-            <a href="#about">About</a>
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+    <p class="message {{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
 
-            {% if user.is_authenticated %}
-                <a href="{% url 'add_skill' %}">Add Skill</a>
-                <a href="{% url 'dashboard' %}">Dashboard</a>
-                <a href="{% url 'my_requests' %}">My Requests</a>
-                <span>Welcome, {{ user.username }}</span>
-                <form method="POST" action="{% url 'logout' %}" class="inline-form">{% csrf_token %}<button class="nav-button" type="submit">Logout</button></form>
-            {% else %}
-                <a href="{% url 'login' %}">Login</a>
-                <a href="{% url 'register' %}">Sign Up</a>
-            {% endif %}
-        </div>
-    </nav>
-
-{% if messages %}<div class="messages">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
-<section class="page-section dashboard-section">
-
+  <section class="page-section dashboard-section">
     <h1>My Dashboard</h1>
     <h2>Welcome, {{ user.username }}</h2>
 
-    <a href="{% url 'add_skill' %}">
-        <button>Add New Skill</button>
-    </a>
+    <a class="button-link" href="{% url 'add_skill' %}">Add New Skill</a>
 
     <div class="stats-grid">
-        <div class="stat-card"><strong>{{ my_skills|length }}</strong><span>Skills shared</span></div>
-        <div class="stat-card"><strong>{{ received_count }}</strong><span>Pending requests</span></div>
-        <div class="stat-card"><strong>{{ sent_count }}</strong><span>Requests sent</span></div>
+      <div class="stat-card"><strong>{{ my_skills|length }}</strong><span>Skills shared</span></div>
+      <div class="stat-card"><strong>{{ received_count }}</strong><span>Pending requests</span></div>
+      <div class="stat-card"><strong>{{ sent_count }}</strong><span>Requests sent</span></div>
     </div>
 
     <h2>My Skills</h2>
 
     {% for skill in my_skills %}
-        <div class="skill-card">
-            <h3>{{ skill.skill_name }}</h3>
-            <p>{{ skill.description }}</p>
-            <p>{{ skill.category }}</p>
+    <div class="skill-card">
+      <h3>{{ skill.skill_name }}</h3>
+      <p>{{ skill.description }}</p>
+      <p>{{ skill.category }}</p>
 
-            <a href="{% url 'edit_skill' skill.id %}">
-                <button>Edit</button>
-            </a>
+      <a class="button-link" href="{% url 'edit_skill' skill.id %}">Edit</a>
 
-            <form method="POST"
-                  action="{% url 'delete_skill' skill.id %}">
-                {% csrf_token %}
-                <button class="danger-button" type="submit"
-                    onclick="return confirm('Delete this skill?')">
-                    Delete
-                </button>
-            </form>
-        </div>
+      <form method="POST" action="{% url 'delete_skill' skill.id %}" class="inline-form">
+        {% csrf_token %}
+        <button class="danger-button" type="submit" onclick="return confirm('Delete this skill?')">Delete</button>
+      </form>
+    </div>
     {% empty %}
-        <p>You haven't added any skills yet.</p>
+    <p>You haven't added any skills yet.</p>
     {% endfor %}
-
-</section>
-
+  </section>
 </body>
 </html>
