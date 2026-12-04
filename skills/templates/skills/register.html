@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="{% static 'skills/style.css' %}">
+</head>
+
+<body>
+{% if messages %}<div class="messages">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+
+    <section class="form-section">
+
+        <h1>Create Account</h1>
+        <p>Join SkillSwap and start learning!</p><br><br>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+        <p class="form-note">Already registered? <a href="{% url 'login' %}">Login</a></p>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Skill - SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'skills/style.css' %}">
+</head>
+<body>
+{% if messages %}<div class="messages">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+
+<section class="form-section">
+
+    <h1>Edit Your Skill</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Skill Name</label>
+        <input type="text" name="skill_name"
+               value="{{ skill.skill_name }}" required>
+
+        <label>Description</label>
+        <textarea name="description" required>{{ skill.description }}</textarea>
+
+        <label>Category</label>
+        <input type="text" name="category"
+               value="{{ skill.category }}" required>
+
+        <button type="submit">Update Skill</button>
+    </form>
+
+</section>
+
+</body>
+</html>

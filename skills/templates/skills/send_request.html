@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Send Learning Request</title>
+    <link rel="stylesheet" href="{% static 'skills/style.css' %}">
+</head>
+<body>
+{% if messages %}<div class="messages">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+    <section class="form-section">
+        <h1>Request to Learn</h1>
+
+        <h3>{{ skill.skill_name }}</h3>
+        <p>{{ skill.description }}</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Message</label>
+            <textarea name="message"
+                placeholder="Why do you want to learn this skill?"
+                required></textarea>
+
+            <button type="submit">Send Request</button>
+        </form>
+    </section>
+</body>
+</html>

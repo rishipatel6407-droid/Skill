@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Requests - SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'skills/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <h2>SkillSwap</h2>
+    <a href="{% url 'skills_home' %}">Home</a>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+</nav>
+
+{% if messages %}<div class="messages">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+<section class="page-section">
+
+    <h1>Received Requests</h1>
+
+    {% for req in received %}
+        <div class="skill-card">
+            <h3>{{ req.skill.skill_name }}</h3>
+            <p>From: {{ req.requester.username }}</p>
+            <p>Message: {{ req.message }}</p>
+
+            <p class="request-status">
+                Status: {{ req.status }}
+            </p>
+
+            {% if req.status == 'Pending' %}
+                <form method="POST" action="{% url 'update_request' req.id 'accept' %}">
+                    {% csrf_token %}
+                    <button type="submit">Accept</button>
+                </form>
+
+                <form method="POST" action="{% url 'update_request' req.id 'reject' %}">
+                        {% csrf_token %}
+                        <button type="submit">Reject</button>
+                </form>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No received requests.</p>
+    {% endfor %}
+
+    <h1>Sent Requests</h1>
+
+    {% for req in sent %}
+        <div class="skill-card">
+            <h3>{{ req.skill.skill_name }}</h3>
+            <p>Owner: {{ req.skill.owner.username }}</p>
+
+            <p class="request-status">
+                Status: {{ req.status }}
+            </p>
+        </div>
+    {% empty %}
+        <p>You haven't sent any requests.</p>
+    {% endfor %}
+
+    <a class="button-link secondary" href="{% url 'skills_home' %}">Back to Home</a>
+
+</section>
+
+</body>
+</html>

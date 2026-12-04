@@ -1,0 +1,42 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Skill - SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'skills/style.css' %}">
+</head>
+
+<body>
+{% if messages %}<div class="messages">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+
+    <nav>
+        <h2>SkillSwap</h2>
+        <a href="{% url 'skills_home' %}">Home</a>
+    </nav>
+
+    <section class="form-section">
+
+        <h1>Add Your Skill</h1>
+        <p>Share your knowledge with other students.</p>
+
+        <form method="POST">
+            {% csrf_token %}   
+
+            <label>Skill Name</label>
+            <input type="text" name="skill_name" placeholder="Enter skill name" required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe your skill" required></textarea>
+
+            <label>Category</label>
+            <input type="text" name="category" placeholder="Example: Programming" required>
+
+            <button type="submit">Add Skill</button>
+
+        </form>
+
+    </section>
+
+</body>
+</html>
